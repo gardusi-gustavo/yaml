@@ -10,6 +10,7 @@ One standard ruleset for every active repository.
 | Deletion | blocked |
 | Non-fast-forward | blocked |
 | Linear history | required |
+| Merge method | **squash only** |
 | Pull request | required, **1 approval**, dismiss stale |
 | Required check | `ci / ci` |
 | Bypass actors | none |
@@ -21,6 +22,12 @@ Files:
 | --- | --- |
 | `main.json` | repositories with the `event-pull-request` workflow |
 | `main-no-checks.json` | repositories without CI (profile, `wit`) |
+
+## Current state
+
+`main-protection` is active on every public repository. Direct pushes, force
+pushes, branch deletion, merge commits, and rebase merges are blocked. A pull
+request with one approval and squash merge is the only path into `main`.
 
 ## Apply
 
