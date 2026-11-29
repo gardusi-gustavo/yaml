@@ -7,7 +7,7 @@ on:
         default: "python3 scripts/build.py --database _database --out dist"
       database_repository:
         type: string
-        default: "gardusi-gustavo/database-devops"
+        default: "gardusi-gustavo/devops"
       database_path:
         type: string
         default: "_database"
