@@ -1,7 +1,6 @@
-# package-yml
+# yaml
 
-YAML workflow definitions for `gardusi-gustavo`. The repository is scheduled to
-be renamed to `yaml`; see [the rename map](docs/rename-map.md).
+YAML workflow definitions for `gardusi-gustavo`. See [the repository map](docs/rename-map.md).
 
 ## Contents
 
@@ -26,14 +25,14 @@ Every consumer carries three flat callers:
 Pin the reusable workflows to `release/v1`:
 
 ```yaml
-uses: gardusi-gustavo/package-yml/.github/workflows/event-pull-request.yml@release/v1
+uses: gardusi-gustavo/yaml/.github/workflows/event-pull-request.yml@release/v1
 ```
 
 ## Governance
 
 Governance manifests live in
 [`json/governance/`](https://github.com/gardusi-gustavo/json/tree/main/governance).
-Executable governance checks live in `package-sh/infra/scripts/governance/`.
+Executable governance checks live in `shell/infra/scripts/governance/`.
 
 ## Profile
 

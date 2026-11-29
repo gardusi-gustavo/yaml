@@ -1,79 +1,108 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "live_public_repositories": 32,
   "target_public_repositories": 37,
-  "renames": [
-    {
-      "current": "proto",
-      "final": "protobuf",
-      "section": "contracts"
-    },
-    {
-      "current": "wit",
-      "final": "webassembly-interface-types",
-      "section": "contracts"
-    },
-    {
-      "current": "package-cpp",
-      "final": "cplusplus",
-      "section": "packages"
-    },
-    {
-      "current": "package-cs",
-      "final": "csharp",
-      "section": "packages"
-    },
-    {
-      "current": "package-md",
-      "final": "markdown",
-      "section": "packages"
-    },
-    {
-      "current": "package-rb",
-      "final": "ruby",
-      "section": "packages"
-    },
-    {
-      "current": "package-rs",
-      "final": "rust",
-      "section": "packages"
-    },
-    {
-      "current": "package-sh",
-      "final": "shell",
-      "section": "packages"
-    },
-    {
-      "current": "package-ts",
-      "final": "typescript",
-      "section": "packages"
-    },
-    {
-      "current": "package-ui",
-      "final": "user-interface",
-      "section": "packages"
-    },
-    {
-      "current": "package-wat",
-      "final": "webassembly-text",
-      "section": "packages"
-    },
-    {
-      "current": "package-yml",
-      "final": "yaml",
-      "section": "packages"
-    }
-  ],
-  "create": [
+  "optional_public_repositories": [
     "xml"
   ],
+  "create": [
+    {
+      "name": "html",
+      "source": "package-ui/src/html",
+      "path": "package/html"
+    },
+    {
+      "name": "css",
+      "source": "package-ui/src/css",
+      "path": "package/css"
+    },
+    {
+      "name": "assembly",
+      "source": "new",
+      "path": "package/assembly"
+    },
+    {
+      "name": "c",
+      "source": "new",
+      "path": "package/c"
+    },
+    {
+      "name": "prolog",
+      "source": "new",
+      "path": "package/prolog"
+    },
+    {
+      "name": "haskell",
+      "source": "new",
+      "path": "package/haskell"
+    },
+    {
+      "name": "xml",
+      "source": "new",
+      "path": "contract/xml"
+    }
+  ],
   "delete": [
+    {
+      "name": "package-ui",
+      "reason": "split into html and css"
+    }
+  ],
+  "renamed": {
+    "proto": "protobuf",
+    "package-cpp": "cpp",
+    "package-cs": "csharp",
+    "package-docker": "docker",
+    "package-go": "go",
+    "package-java": "java",
+    "package-lua": "lua",
+    "package-md": "markdown",
+    "package-python": "python",
+    "package-rb": "ruby",
+    "package-rs": "rust",
+    "package-sh": "shell",
+    "package-swift": "swift",
+    "package-terraform": "terraform",
+    "package-ts": "typescript",
+    "package-wat": "wat",
+    "package-yml": "yaml",
+    "package-zig": "zig"
+  },
+  "already_deleted": [
     "database-devops",
     "database-lottery",
     "database-news",
     "database-stocks",
-    "database-wiki"
-  ],
-  "already_deleted": [
+    "database-wiki",
+    "package-elixir",
+    "package-kotlin",
+    "package-php",
+    "package-scala",
     "contract-openapi"
+  ],
+  "packages": [
+    "assembly",
+    "c",
+    "cpp",
+    "csharp",
+    "css",
+    "docker",
+    "go",
+    "haskell",
+    "html",
+    "java",
+    "lua",
+    "markdown",
+    "prolog",
+    "python",
+    "ruby",
+    "rust",
+    "shell",
+    "swift",
+    "terraform",
+    "typescript",
+    "wat",
+    "yaml",
+    "zig"
   ]
 }

@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           repo="${GITHUB_REPOSITORY##*/}"
           case "$repo" in
-            cplusplus|package-cpp) default=cpp ;;
+            cpp|cplusplus|package-cpp) default=cpp ;;
             csharp|package-cs) default=dotnet ;;
             docker|package-docker) default=docker ;;
             elixir|package-elixir) default=elixir ;;
@@ -46,13 +46,15 @@ jobs:
             swift|package-swift) default=swift ;;
             terraform|package-terraform) default=terraform ;;
             typescript|package-ts) default=node ;;
-            user-interface|package-ui) default=html ;;
-            webassembly-text|package-wat) default=universal ;;
-            webassembly-interface-types|wit) default=universal ;;
+            html|user-interface|package-ui) default=html ;;
+            css) default=css ;;
+            wat|webassembly-text|package-wat) default=universal ;;
+            wit|webassembly-interface-types) default=universal ;;
             yaml|package-yml) default=universal ;;
             zig|package-zig) default=zig ;;
             protobuf|proto) default=universal ;;
             graphql|json|sql|xml) default=universal ;;
+            assembly|c|prolog|haskell) default=universal ;;
             devops|lottery|news|stocks|wiki) default=python ;;
             crosswords|logic-grid|sudoku) default=node ;;
             *) default=universal ;;
