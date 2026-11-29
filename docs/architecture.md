@@ -70,6 +70,6 @@ not distributed; it only runs when a human dispatches it.
 ## Known gaps
 
 - `cpp` has three failing algorithm tests.
-- `html`, `css`, `assembly`, `c`, `prolog`, `haskell`, and `kotlin` are scaffolded locally but not created on GitHub.
+- `package-ui` is the only repository still waiting for deletion.
 - The prefix removal is complete. Six scaffolded language repositories still need to be created in the GitHub UI.
 - Ruleset application requires the UI; SSH cannot change repository settings.

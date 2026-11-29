@@ -1,8 +1,8 @@
 # Repository map
 
-The live taxonomy after the prefix removal is **32 public repositories**. The
-target is **38 public repositories** once `package-ui` is split and the new
-language packages exist.
+The live taxonomy is **39 public repositories** because `package-ui` still
+exists. The target is **38 public repositories** after `package-ui` is deleted;
+the new language repositories are live.
 
 ## Final inventory
 
@@ -38,7 +38,7 @@ language packages exist.
 | `package-yml` | `yaml` |
 | `package-zig` | `zig` |
 
-## Repositories to create
+## New repositories
 
 | Repository | Contents |
 | --- | --- |
@@ -50,22 +50,10 @@ language packages exist.
 | `haskell` | GHC library and tests |
 | `kotlin` | Kotlin translation of the Java surface with bidirectional JVM interop |
 
-Local branches are committed and ready:
+All seven are created and pushed under `~/github/languages/`:
 
 ```text
-~/github/languages/html
-~/github/languages/css
-~/github/languages/assembly
-~/github/languages/c
-~/github/languages/prolog
-~/github/languages/haskell
-~/github/languages/kotlin
-```
-
-Create each empty public repository, then:
-
-```bash
-cd ~/github/languages/html && git push -u origin main
+html css assembly c prolog haskell kotlin
 ```
 
 ## Repositories to delete
@@ -84,7 +72,7 @@ contract-openapi
 
 ## Audit
 
-- 38 public repositories;
+- 39 public repositories live; 38 after `package-ui` is deleted;
 - three event callers per consumer;
 - zero schedules;
 - no personal access tokens;
