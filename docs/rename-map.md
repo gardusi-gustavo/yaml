@@ -54,19 +54,19 @@ language packages exist. `xml` is an optional 38th.
 Local branches are committed and ready:
 
 ```text
-~/github/package/html
-~/github/package/css
-~/github/package/assembly
-~/github/package/c
-~/github/package/prolog
-~/github/package/haskell
-~/github/contract/xml
+~/github/languages/html
+~/github/languages/css
+~/github/languages/assembly
+~/github/languages/c
+~/github/languages/prolog
+~/github/languages/haskell
+~/github/languages/xml
 ```
 
 Create each empty public repository, then:
 
 ```bash
-cd ~/github/package/html && git push -u origin main
+cd ~/github/languages/html && git push -u origin main
 ```
 
 ## Repositories to delete
