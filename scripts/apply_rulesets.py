@@ -25,7 +25,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "docs" / "rulesets" / "main.json"
 NO_CHECKS = ROOT / "docs" / "rulesets" / "main-no-checks.json"
-WORKSPACE = "https://raw.githubusercontent.com/gardusi-gustavo/contract-json/main/governance/workspace.json"
+WORKSPACE = "https://raw.githubusercontent.com/gardusi-gustavo/json/main/governance/workspace.json"
 NAME = "main-protection"
 SKIP = {"gardusi-gustavo/workflow-event", "gardusi-gustavo/workflow-manual",
         "gardusi-gustavo/workflow-scheduled", "gardusi-gustavo/.github"}
