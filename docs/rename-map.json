@@ -2,44 +2,36 @@
   "schema": 2,
   "live_public_repositories": 32,
   "target_public_repositories": 37,
-  "optional_public_repositories": [
-    "xml"
-  ],
   "create": [
     {
       "name": "html",
       "source": "package-ui/src/html",
-      "path": "package/html"
+      "path": "languages/html"
     },
     {
       "name": "css",
       "source": "package-ui/src/css",
-      "path": "package/css"
+      "path": "languages/css"
     },
     {
       "name": "assembly",
       "source": "new",
-      "path": "package/assembly"
+      "path": "languages/assembly"
     },
     {
       "name": "c",
       "source": "new",
-      "path": "package/c"
+      "path": "languages/c"
     },
     {
       "name": "prolog",
       "source": "new",
-      "path": "package/prolog"
+      "path": "languages/prolog"
     },
     {
       "name": "haskell",
       "source": "new",
-      "path": "package/haskell"
-    },
-    {
-      "name": "xml",
-      "source": "new",
-      "path": "contract/xml"
+      "path": "languages/haskell"
     }
   ],
   "delete": [

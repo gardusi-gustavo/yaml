@@ -1,7 +1,7 @@
 # Architecture
 
 The target shape is 37 public repositories: applications, games, one repository
-per language or format, and the profile. `xml` is an optional 38th.
+per language or format, and the profile.
 
 ## Repositories
 
@@ -9,12 +9,12 @@ per language or format, and the profile. `xml` is an optional 38th.
 | --- | ---: | --- |
 | applications | 5 | `devops`, `lottery`, `news`, `stocks`, `wiki`; each owns `data/` and `schemas/` |
 | games | 3 | `crosswords`, `logic-grid`, `sudoku` |
-| contracts | 5 | `graphql`, `json`, `protobuf`, `sql`, `wit`; `xml` is planned |
+| contracts | 5 | `graphql`, `json`, `protobuf`, `sql`, `wit` |
 | packages | 23 | one reference per language or format, including `html`, `css`, `yaml` |
 | meta | 1 | `gardusi-gustavo` |
 | private | 1 | operator-only, no automation |
 
-Total: 37 public repositories plus `private`; `xml` makes 38. The `database-*`, `dashboard-*`,
+Total: 37 public repositories plus `private`. The `database-*`, `dashboard-*`,
 `contract-*`, `package-*`, and `workflow-*` prefixes are retired. See
 [the rename map](rename-map.md).
 
@@ -70,6 +70,6 @@ not distributed; it only runs when a human dispatches it.
 ## Known gaps
 
 - `cpp` has three failing algorithm tests.
-- `html`, `css`, `assembly`, `c`, `prolog`, `haskell`, and `xml` are scaffolded locally but not created on GitHub.
+- `html`, `css`, `assembly`, `c`, `prolog`, and `haskell` are scaffolded locally but not created on GitHub.
 - The full-name repository renames are pending in the GitHub UI.
 - Ruleset application requires the UI; SSH cannot change repository settings.

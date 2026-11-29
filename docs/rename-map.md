@@ -2,7 +2,7 @@
 
 The live taxonomy after the prefix removal is **32 public repositories**. The
 target is **37 public repositories** once `package-ui` is split and the new
-language packages exist. `xml` is an optional 38th.
+language packages exist.
 
 ## Final inventory
 
@@ -11,7 +11,6 @@ language packages exist. `xml` is an optional 38th.
 | Applications (5) | `devops`, `lottery`, `news`, `stocks`, `wiki` |
 | Games (3) | `crosswords`, `logic-grid`, `sudoku` |
 | Contracts (5) | `graphql`, `json`, `protobuf`, `sql`, `wit` |
-| Contracts planned | `xml` |
 | Languages and formats (23) | `assembly`, `c`, `cpp`, `csharp`, `css`, `docker`, `go`, `haskell`, `html`, `java`, `lua`, `markdown`, `prolog`, `python`, `ruby`, `rust`, `shell`, `swift`, `terraform`, `typescript`, `wat`, `yaml`, `zig` |
 | Meta (1) | `gardusi-gustavo` |
 | Private (1) | `private` |
@@ -49,7 +48,6 @@ language packages exist. `xml` is an optional 38th.
 | `c` | C17 library and tests |
 | `prolog` | SWI-Prolog knowledge base and PLUnit tests |
 | `haskell` | GHC library and tests |
-| `xml` | XSD schemas and examples (optional 38th) |
 
 Local branches are committed and ready:
 
@@ -60,7 +58,6 @@ Local branches are committed and ready:
 ~/github/languages/c
 ~/github/languages/prolog
 ~/github/languages/haskell
-~/github/languages/xml
 ```
 
 Create each empty public repository, then:
@@ -85,8 +82,14 @@ contract-openapi
 
 ## Audit
 
-- 37 public repositories without `xml`, 38 with it;
+- 37 public repositories;
 - three event callers per consumer;
 - zero schedules;
 - no personal access tokens;
 - `json/governance/repos.json` is the source of truth.
+
+## Build formats
+
+Maven XML, Gradle Groovy DSL, Gradle Kotlin DSL, TOML, and Bazel configure a
+language repository; they do not get their own repository. The Java repository
+holds the Maven and Gradle examples.
