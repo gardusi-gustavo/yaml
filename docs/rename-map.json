@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "target_public_repositories": 37,
+  "renames": [
+    {
+      "current": "proto",
+      "final": "protobuf",
+      "section": "contracts"
+    },
+    {
+      "current": "wit",
+      "final": "webassembly-interface-types",
+      "section": "contracts"
+    },
+    {
+      "current": "package-cpp",
+      "final": "cplusplus",
+      "section": "packages"
+    },
+    {
+      "current": "package-cs",
+      "final": "csharp",
+      "section": "packages"
+    },
+    {
+      "current": "package-md",
+      "final": "markdown",
+      "section": "packages"
+    },
+    {
+      "current": "package-rb",
+      "final": "ruby",
+      "section": "packages"
+    },
+    {
+      "current": "package-rs",
+      "final": "rust",
+      "section": "packages"
+    },
+    {
+      "current": "package-sh",
+      "final": "shell",
+      "section": "packages"
+    },
+    {
+      "current": "package-ts",
+      "final": "typescript",
+      "section": "packages"
+    },
+    {
+      "current": "package-ui",
+      "final": "user-interface",
+      "section": "packages"
+    },
+    {
+      "current": "package-wat",
+      "final": "webassembly-text",
+      "section": "packages"
+    },
+    {
+      "current": "package-yml",
+      "final": "yaml",
+      "section": "packages"
+    }
+  ],
+  "create": [
+    "xml"
+  ],
+  "delete": [
+    "database-devops",
+    "database-lottery",
+    "database-news",
+    "database-stocks",
+    "database-wiki"
+  ],
+  "already_deleted": [
+    "contract-openapi"
+  ]
+}
