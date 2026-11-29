@@ -71,5 +71,5 @@ not distributed; it only runs when a human dispatches it.
 
 - `cpp` has three failing algorithm tests.
 - `html`, `css`, `assembly`, `c`, `prolog`, and `haskell` are scaffolded locally but not created on GitHub.
-- The full-name repository renames are pending in the GitHub UI.
+- The prefix removal is complete. Six scaffolded language repositories still need to be created in the GitHub UI.
 - Ruleset application requires the UI; SSH cannot change repository settings.
