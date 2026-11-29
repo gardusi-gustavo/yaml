@@ -1,7 +1,7 @@
 # Repository map
 
 The live taxonomy after the prefix removal is **32 public repositories**. The
-target is **37 public repositories** once `package-ui` is split and the new
+target is **38 public repositories** once `package-ui` is split and the new
 language packages exist.
 
 ## Final inventory
@@ -11,7 +11,7 @@ language packages exist.
 | Applications (5) | `devops`, `lottery`, `news`, `stocks`, `wiki` |
 | Games (3) | `crosswords`, `logic-grid`, `sudoku` |
 | Contracts (5) | `graphql`, `json`, `protobuf`, `sql`, `wit` |
-| Languages and formats (23) | `assembly`, `c`, `cpp`, `csharp`, `css`, `docker`, `go`, `haskell`, `html`, `java`, `lua`, `markdown`, `prolog`, `python`, `ruby`, `rust`, `shell`, `swift`, `terraform`, `typescript`, `wat`, `yaml`, `zig` |
+| Languages and formats (24) | `assembly`, `c`, `cpp`, `csharp`, `css`, `docker`, `go`, `haskell`, `html`, `java`, `kotlin`, `lua`, `markdown`, `prolog`, `python`, `ruby`, `rust`, `shell`, `swift`, `terraform`, `typescript`, `wat`, `yaml`, `zig` |
 | Meta (1) | `gardusi-gustavo` |
 | Private (1) | `private` |
 
@@ -48,6 +48,7 @@ language packages exist.
 | `c` | C17 library and tests |
 | `prolog` | SWI-Prolog knowledge base and PLUnit tests |
 | `haskell` | GHC library and tests |
+| `kotlin` | Kotlin translation of the Java surface with bidirectional JVM interop |
 
 Local branches are committed and ready:
 
@@ -58,6 +59,7 @@ Local branches are committed and ready:
 ~/github/languages/c
 ~/github/languages/prolog
 ~/github/languages/haskell
+~/github/languages/kotlin
 ```
 
 Create each empty public repository, then:
@@ -82,7 +84,7 @@ contract-openapi
 
 ## Audit
 
-- 37 public repositories;
+- 38 public repositories;
 - three event callers per consumer;
 - zero schedules;
 - no personal access tokens;

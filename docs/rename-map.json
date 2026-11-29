@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "live_public_repositories": 32,
-  "target_public_repositories": 37,
+  "target_public_repositories": 38,
   "create": [
     {
       "name": "html",
@@ -32,6 +32,11 @@
       "name": "haskell",
       "source": "new",
       "path": "languages/haskell"
+    },
+    {
+      "name": "kotlin",
+      "source": "Java translation",
+      "path": "languages/kotlin"
     }
   ],
   "delete": [
@@ -83,6 +88,7 @@
     "haskell",
     "html",
     "java",
+    "kotlin",
     "lua",
     "markdown",
     "prolog",

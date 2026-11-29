@@ -10,11 +10,11 @@ per language or format, and the profile.
 | applications | 5 | `devops`, `lottery`, `news`, `stocks`, `wiki`; each owns `data/` and `schemas/` |
 | games | 3 | `crosswords`, `logic-grid`, `sudoku` |
 | contracts | 5 | `graphql`, `json`, `protobuf`, `sql`, `wit` |
-| packages | 23 | one reference per language or format, including `html`, `css`, `yaml` |
+| packages | 24 | one reference per language or format, including `html`, `css`, `kotlin`, `yaml` |
 | meta | 1 | `gardusi-gustavo` |
 | private | 1 | operator-only, no automation |
 
-Total: 37 public repositories plus `private`. The `database-*`, `dashboard-*`,
+Total: 38 public repositories plus `private`. The `database-*`, `dashboard-*`,
 `contract-*`, `package-*`, and `workflow-*` prefixes are retired. See
 [the rename map](rename-map.md).
 
@@ -70,6 +70,6 @@ not distributed; it only runs when a human dispatches it.
 ## Known gaps
 
 - `cpp` has three failing algorithm tests.
-- `html`, `css`, `assembly`, `c`, `prolog`, and `haskell` are scaffolded locally but not created on GitHub.
+- `html`, `css`, `assembly`, `c`, `prolog`, `haskell`, and `kotlin` are scaffolded locally but not created on GitHub.
 - The prefix removal is complete. Six scaffolded language repositories still need to be created in the GitHub UI.
 - Ruleset application requires the UI; SSH cannot change repository settings.
