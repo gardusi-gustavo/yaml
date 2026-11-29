@@ -20,7 +20,7 @@ Files:
 | File | Use |
 | --- | --- |
 | `main.json` | repositories with the `event-pull-request` workflow |
-| `main-no-checks.json` | repositories without CI (profile, `contract-wit`) |
+| `main-no-checks.json` | repositories without CI (profile, `wit`) |
 
 ## Apply
 
@@ -39,7 +39,7 @@ GH_TOKEN=<admin-token> python3 scripts/apply_rulesets.py --apply --yes
 
 The script:
 
-- reads the repository list from `contract-json/governance/workspace.json`;
+- reads the repository list from `docs/repository-descriptions.json`;
 - skips retired repositories and the private repo;
 - picks `main.json` when `.github/workflows/event-pull-request.yml` exists,
   otherwise `main-no-checks.json`;
@@ -65,7 +65,7 @@ linear history, pull request, and required status check `ci / ci`, no bypass act
 
 ## Exceptions
 
-- `contract-wit` and the profile repository have no CI; use the no-checks variant
+- `wit` and the profile repository have no CI; use the no-checks variant
   until a test entrypoint exists.
 - `private` is operator-only and is skipped.
 - `workflow-*` are retired and skipped.

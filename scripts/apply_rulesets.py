@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Apply the standard main-protection ruleset to every repository.
+"""Apply the standard main-protection ruleset to every active repository.
 
-Requires an administration credential in GH_TOKEN (fine-grained: Administration
-write on all selected repositories, or a classic token with repo scope). SSH
-cannot do this; the rulesets API is authenticated only.
+Rulesets are an authenticated administration API. SSH cannot create, update, or
+disable them. This script needs a credential with Administration: write on the
+selected repositories.
 
 Usage:
 
     GH_TOKEN=... python3 scripts/apply_rulesets.py --check
     GH_TOKEN=... python3 scripts/apply_rulesets.py --apply --yes
-    GH_TOKEN=... python3 scripts/apply_rulesets.py --apply --yes --repo package-go
+    GH_TOKEN=... python3 scripts/apply_rulesets.py --apply --yes --no-checks
+    GH_TOKEN=... python3 scripts/apply_rulesets.py --apply --yes --repo cpp
 """
 from __future__ import annotations
 
@@ -18,72 +19,69 @@ import json
 import os
 import pathlib
 import subprocess
-import sys
 import tempfile
-import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "docs" / "rulesets" / "main.json"
 NO_CHECKS = ROOT / "docs" / "rulesets" / "main-no-checks.json"
-WORKSPACE = "https://raw.githubusercontent.com/gardusi-gustavo/json/main/governance/workspace.json"
+CATALOG = ROOT / "docs" / "repository-descriptions.json"
 NAME = "main-protection"
-SKIP = {"gardusi-gustavo/workflow-event", "gardusi-gustavo/workflow-manual",
-        "gardusi-gustavo/workflow-scheduled", "gardusi-gustavo/.github"}
+SKIP = {"gardusi-gustavo/private"}
 
 
 def repos(only: list[str]) -> list[str]:
     if only:
-        return [r if "/" in r else f"gardusi-gustavo/{r}" for r in only]
-    req = urllib.request.Request(WORKSPACE, headers={"User-Agent": "opencode"})
-    data = json.load(urllib.request.urlopen(req))
-    found = []
-    for domain in data.get("domains", []):
-        for name in domain.get("repos", []):
-            slug = f"gardusi-gustavo/{name}"
-            if slug not in SKIP:
-                found.append(slug)
-    return found
+        return sorted(r if "/" in r else f"gardusi-gustavo/{r}" for r in only)
+    data = json.loads(CATALOG.read_text(encoding="utf-8"))
+    return sorted(
+        f"gardusi-gustavo/{name}"
+        for name in data
+        if f"gardusi-gustavo/{name}" not in SKIP
+    )
 
 
-def gh(args: list[str], stdin: str | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run(["gh", *args], input=stdin, text=True,
-                          capture_output=True, timeout=120)
+def gh(args: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], text=True, capture_output=True, timeout=120)
 
 
 def has_caller(slug: str) -> bool:
-    p = gh(["api", f"repos/{slug}/contents/.github/workflows/event-pull-request.yml",
-            "--jq", ".name"])
-    return p.returncode == 0
+    result = gh([
+        "api",
+        f"repos/{slug}/contents/.github/workflows/event-pull-request.yml",
+        "--jq", ".name",
+    ])
+    return result.returncode == 0
 
 
 def existing(slug: str) -> int | None:
-    p = gh(["api", f"repos/{slug}/rulesets", "--jq",
-            f'.[] | select(.name=="{NAME}") | .id'])
-    if p.returncode != 0 or not p.stdout.strip():
+    result = gh([
+        "api", f"repos/{slug}/rulesets",
+        "--jq", f'.[] | select(.name=="{NAME}") | .id',
+    ])
+    if result.returncode != 0 or not result.stdout.strip():
         return None
-    return int(p.stdout.strip().splitlines()[0])
+    return int(result.stdout.strip().splitlines()[0])
 
 
-def apply_one(slug: str, yes: bool) -> str:
+def apply_one(slug: str, apply: bool, no_checks: bool) -> str:
     if os.environ.get("GH_TOKEN") is None:
         return "GH_TOKEN is missing"
-    source = CHECKS if has_caller(slug) else NO_CHECKS
-    body = source.read_text(encoding="utf-8")
-    rid = existing(slug)
-    action = "update" if rid else "create"
-    if not yes:
+    source = NO_CHECKS if no_checks or not has_caller(slug) else CHECKS
+    rule_id = existing(slug)
+    action = "update" if rule_id else "create"
+    if not apply:
         return f"would {action} from {source.name}"
-    method = "PUT" if rid else "POST"
-    path = f"repos/{slug}/rulesets/{rid}" if rid else f"repos/{slug}/rulesets"
+    method = "PUT" if rule_id else "POST"
+    path = f"repos/{slug}/rulesets/{rule_id}" if rule_id else f"repos/{slug}/rulesets"
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
-        handle.write(body)
-        name = handle.name
+        handle.write(source.read_text(encoding="utf-8"))
+        filename = handle.name
     try:
-        p = gh(["api", "--method", method, path, "--input", name])
+        result = gh(["api", "--method", method, path, "--input", filename])
     finally:
-        os.unlink(name)
-    if p.returncode != 0:
-        return f"failed: {p.stderr.strip()[:80]}"
+        os.unlink(filename)
+    if result.returncode != 0:
+        return f"failed: {result.stderr.strip()[:100]}"
     return f"{action}d"
 
 
@@ -93,15 +91,16 @@ def main() -> int:
     group.add_argument("--check", action="store_true")
     group.add_argument("--apply", action="store_true")
     parser.add_argument("--yes", action="store_true")
+    parser.add_argument("--no-checks", action="store_true",
+                        help="use the PR-only ruleset even when CI exists")
     parser.add_argument("--repo", action="append", default=[])
     args = parser.parse_args()
 
-    targets = repos(args.repo)
-    for slug in targets:
+    for slug in repos(args.repo):
         try:
-            print(f"{slug:50} {apply_one(slug, args.apply and args.yes)}")
+            print(f"{slug:40} {apply_one(slug, args.apply and args.yes, args.no_checks)}")
         except Exception as exc:
-            print(f"{slug:50} error: {exc}")
+            print(f"{slug:40} error: {exc}")
     return 0
 
 
